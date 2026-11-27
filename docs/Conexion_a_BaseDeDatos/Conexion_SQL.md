@@ -1,18 +1,22 @@
+
 # JavaFX: Conexion a Base de Datos
 - Veremos como crear una conexion desde nuestro proyecto de Java hacia una **Base de datos**
+
+![banner.png](images/banner.png)
 ## Estructura del Proyecto
 ```text
 src/main/java/com/proyecto/
-  controller/        # Controlador MVC
-  dao/               # Acceso datos
+  controller/
+  dao/ 
   database/          # Conexion Base de Datos
-  model/             # Entidades
-  repository/        # Spring Data repository (partial)
+  model/
+  repository/
 ```
 ## 1. Creando archivos
 - En la carpeta de `database` crearemos un archivo llamado ConexionDB, el cual sera el encargado de verificar la conexion entre Java y la base de datos.
 ```java
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionDB{
@@ -26,7 +30,7 @@ public class ConexionDB{
   }
 
   public static void main(String[] args){
-      try (Connection conn = obtenerConexion(){
+      try (Connection conn = obtenerConexion()){
           System.out.println("Conexion realizada exitosamente!");
       } catch (SQLException e){
           System.out.println("ERROR: No se ha podido realizar la conexion" + e.getMessage());
